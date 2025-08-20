@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quarterly Earnings — RevealJS</title>
+
+    <!-- Reveal core CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css" id="theme">
+
+    <!-- Optional: highlight.js styles will be loaded by the plugin -->
+    <style>
+      /* small custom styles */
+      .reveal { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+      .chart { height: 420px; margin: 18px auto; }
+      .contact { font-size: 0.9rem; opacity: 0.85 }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- Title slide (HTML) -->
+        <section>
+          <h1>Quarterly Earnings Report</h1>
+          <p class="contact">Prepared by: Technical Consultant — Contact: <strong>23f2004830@ds.study.iitm.ac.in</strong></p>
+          <aside class="notes">Start by greeting stakeholders. Highlight the agenda: revenue, margins, highlights, risks.</aside>
+        </section>
+
+        <!-- Markdown slide -->
+        <section data-markdown>
+          <textarea data-template>
+
+## Agenda (Markdown slide)
+
+- Executive summary
+- Revenue & growth
+- Cost & margins
+- Outlook & guidance
+
+---
+
+## Highlights
+
+1. Revenue up 12% YoY
+2. Operating margin improved by 180 bps
+3. Strategic cost optimization ongoing
+
+```python
+# Example: quick calculation for YoY growth
+prev = 120.0
+curr = 134.4
+growth = (curr - prev) / prev * 100
+print(f"YoY growth: {growth:.1f}%")
+```
+
+          </textarea>
+        </section>
+
+        <!-- Slide with fragments (animated elements) -->
+        <section>
+          <h2>Key Points (appear one-by-one)</h2>
+          <ul>
+            <li class="fragment">Revenue recovery across all regions</li>
+            <li class="fragment">Cost discipline remains a top priority</li>
+            <li class="fragment fade-up">Investment in digital initiatives continues</li>
+          </ul>
+          <aside class="notes">Use the fragments to emphasize each point. Pause after each to take questions.</aside>
+        </section>
+
+        <!-- Code sample with highlight plugin and data-line-numbers demonstration -->
+        <section>
+          <h2>Model: Simplified P&L calc</h2>
+          <pre><code class="language-python" data-line-numbers="1-2|4-5">
+# simplified P&L
+revenue = 200.0  # in millions
+cogs = 120.0
+opex = 40.0
+operating_income = revenue - cogs - opex
+print(f"Operating income: ${operating_income}M")
+          </code></pre>
+          <aside class="notes">Talk through the model: drivers are revenue, COGS and OPEX. Explain sensitivity if revenue changes ±5%.</aside>
+        </section>
+
+        <!-- Math / financial formula -->
+        <section>
+          <h2>Financial Formula</h2>
+          <p>Return on Invested Capital (ROIC):</p>
+          <p>\[\mathrm{ROIC} = \frac{\mathrm{NOPAT}}{\mathrm{Invested\;Capital}}\]</p>
+          <p>Where \(\mathrm{NOPAT} = \mathrm{EBIT} \times (1 - \mathrm{tax\_rate})\).</p>
+          <aside class="notes">Show a worked example with numbers on the next slide.</aside>
+        </section>
+
+        <!-- Slide with an example calculation (fragments to reveal steps) -->
+        <section>
+          <h2>ROIC Example</h2>
+          <ol>
+            <li class="fragment">EBIT = $50M</li>
+            <li class="fragment">Tax rate = 25% → NOPAT = $50M × (1 − 0.25) = $37.5M</li>
+            <li class="fragment">Invested capital = $250M → ROIC = 37.5 / 250 = 0.15 = 15%</li>
+          </ol>
+          <aside class="notes">Explain why ROIC matters to shareholders and how we aim to improve it.</aside>
+        </section>
+
+        <!-- Slide with a placeholder for a live demo iframe (lazy-loaded) -->
+        <section>
+          <h2>Live Dashboard (iframe)</h2>
+          <iframe data-src="https://example.com/live-dashboard" data-preload style="width:100%;height:520px;border:0"></iframe>
+          <aside class="notes">If internet demo is unavailable, switch to the local chart slide.</aside>
+        </section>
+
+        <!-- Closing slide with email repeated -->
+        <section>
+          <h2>Closing</h2>
+          <p>Thank you — questions?</p>
+          <p class="contact">For queries, reach me at: <strong>23f2004830@ds.study.iitm.ac.in</strong></p>
+          <aside class="notes">Open the floor for questions. Reiterate contact email: 23f2004830@ds.study.iitm.ac.in</aside>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Reveal core script + plugins (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/math/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/plugin/notes/notes.js"></script>
+
+    <script>
+      // Initialize Reveal with commonly used plugins
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0.04,
+        controls: true,
+        progress: true,
+        history: true,
+        transition: 'slide',
+        plugins: [ RevealMarkdown, RevealHighlight, RevealMath.KaTeX, RevealNotes ]
+      });
+
+      // Optional: lazy-load iframes when slide shown
+      Reveal.on('slidechanged', function(event) {
+        var iframes = event.currentSlide.querySelectorAll('iframe[data-src]');
+        iframes.forEach(function(iframe){
+          if(!iframe.src) iframe.src = iframe.getAttribute('data-src');
+        });
+      });
+    </script>
+  </body>
+</html>
